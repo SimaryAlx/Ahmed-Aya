@@ -11,16 +11,17 @@
   <link href="assets/fonts/fonts.css" rel="stylesheet">
   <style>
     :root {
-      --wine: #66001f;
-      --rose: #b54e6d;
-      --blush: #e8b8b4;
-      --card: #ffdee5;
-      --gold-brown: #5c420c;
+      --wine: #1f3b5c;
+      --rose: #5f86b0;
+      --blush: #a9c4e2;
+      --card: #dce9f6;
+      --gold-brown: #3b5573;
+      --cream: #fbf6ec;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
-      background: #fff url("assets/watercolor.png") center / cover fixed;
+      background: var(--cream) url("assets/watercolor.png") center / cover fixed;
       color: var(--rose);
       font-family: "Josefin Sans", sans-serif;
       overflow-x: hidden;
@@ -37,7 +38,7 @@
     }
     .flap {
       position: absolute; inset: 0;
-      filter: drop-shadow(0 0 6px rgba(70, 20, 30, .45));
+      filter: drop-shadow(0 0 6px rgba(20, 40, 70, .45));
       transition: transform 1.1s cubic-bezier(.6, 0, .3, 1);
     }
     .flap::before {
@@ -54,7 +55,7 @@
     }
     .seal {
       width: min(40vw, 190px);
-      filter: drop-shadow(0 6px 10px rgba(60, 0, 20, .35));
+      filter: drop-shadow(0 6px 10px rgba(10, 25, 50, .35));
       animation: pulse 2.4s ease-in-out infinite;
     }
     .tap {
@@ -75,8 +76,8 @@
     main {
       position: relative;
       max-width: 480px; margin: 0 auto;
-      background: #fff;
-      box-shadow: 0 0 40px rgba(181, 78, 109, .18);
+      background: var(--cream);
+      box-shadow: 0 0 40px rgba(95, 134, 176, .22);
       overflow: hidden;
     }
     .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
@@ -116,7 +117,7 @@
     /* Invite text */
     .invite { position: relative; padding: 70px 0 40px; text-align: center; }
     .names.big { font-size: clamp(40px, 12vw, 56px); gap: 14px; align-items: center; }
-    .names .hearts { width: .62em; height: .62em; fill: #c97b92; }
+    .names .hearts { width: .62em; height: .62em; fill: #7fa1c9; }
     .invite p {
       margin-top: 46px;
       font-family: "Italianno", cursive;
@@ -135,7 +136,7 @@
       position: relative; margin: 46px 18px 0; padding: 34px 20px 30px;
       border: 1.5px solid var(--wine);
       outline: 1px solid var(--rose); outline-offset: 6px;
-      border-radius: 6px; background: rgba(255, 255, 255, .55);
+      border-radius: 6px; background: rgba(251, 246, 236, .7);
     }
     .invite-frame .corner { position: absolute; width: 22px; height: 22px; border: 2px solid var(--wine); }
     .invite-frame .corner.tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
@@ -152,6 +153,30 @@
       display: block; margin-top: 14px; font-family: "Cormorant Garamond", serif; font-weight: 500;
       font-size: clamp(30px, 9vw, 40px); letter-spacing: .12em; color: var(--wine);
     }
+
+
+    /* Hero names: fill the page, clearer font */
+    .getting-married {
+      text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic;
+      font-size: clamp(19px, 5.4vw, 24px); letter-spacing: .06em; color: var(--rose); margin-bottom: 16px;
+    }
+    .names.stacked {
+      flex-direction: column; align-items: center; gap: 0; white-space: normal;
+      font-family: "Cormorant Garamond", serif; font-weight: 500; text-transform: uppercase;
+      letter-spacing: .14em; line-height: .98; font-size: clamp(60px, 19vw, 92px);
+    }
+    .names.stacked .amp { font-family: "Pinyon Script", cursive; text-transform: none; letter-spacing: 0; font-size: .62em; line-height: 1; color: var(--rose); }
+
+    /* RSVP */
+    .rsvp { text-align: center; padding: 48px 20px 0; }
+    .rsvp h2 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(42px, 12vw, 54px); color: var(--wine); line-height: 1; }
+    .rsvp p { margin-top: 10px; font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--wine); }
+    .rsvp input {
+      display: block; width: 100%; max-width: 300px; margin: 18px auto 0; padding: 12px 16px;
+      border: 1.5px solid var(--rose); border-radius: 999px; background: transparent;
+      font: 16px "Josefin Sans", sans-serif; color: var(--wine); text-align: center;
+    }
+    .rsvp .cal-btns { margin-top: 14px; }
 
     /* Countdown */
     .countdown {
@@ -187,14 +212,14 @@
       font-family: "Pinyon Script", cursive; font-weight: 400;
       font-size: clamp(46px, 13vw, 60px); line-height: .9;
       color: var(--rose);
-      text-shadow: 0 2px 3px rgba(102, 0, 31, .12);
+      text-shadow: 0 2px 3px rgba(31, 59, 92, .12);
     }
     .venue .place {
       font-family: "Federo", serif;
       text-transform: uppercase;
       font-size: clamp(26px, 7.6vw, 34px); line-height: 1.1;
       color: var(--blush);
-      text-shadow: 0 1px 2px rgba(102, 0, 31, .12);
+      text-shadow: 0 1px 2px rgba(31, 59, 92, .12);
     }
     .venue .address {
       margin-top: 10px; font-weight: 300; font-size: 14px; line-height: 1.6;
@@ -244,7 +269,7 @@
       position: fixed; right: 14px; bottom: 14px; z-index: 40;
       width: 44px; height: 44px; border-radius: 50%; border: 0;
       background: var(--wine); color: #fff; font-size: 20px; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(102, 0, 31, .3);
+      box-shadow: 0 4px 12px rgba(31, 59, 92, .3);
       display: none;
     }
     .music.show { display: block; }
@@ -272,7 +297,8 @@
       <img class="petals bl" src="assets/petals.png" alt="">
       <img class="petals br" src="assets/petals.png" alt="">
 
-      <h1 class="names reveal">Ahmed <img class="heart" src="assets/heart.png" alt="♥"> Aya</h1>
+      <div class="getting-married reveal">(we are getting married)</div>
+      <h1 class="names stacked reveal"><span>Ahmed</span><span class="amp">&amp;</span><span>Aya</span></h1>
       <div class="when reveal">01.01.27<br>6:00 PM – 7:30 PM</div>
       <img class="couple reveal" src="assets/couple.png" alt="Bride and groom">
     </section>
@@ -339,6 +365,17 @@
       <p>Please note that kids are not allowed</p>
     </section>
 
+    <!-- RSVP: shown only when RSVP_WHATSAPP is set in the script below -->
+    <section class="rsvp reveal" id="rsvp" hidden>
+      <h2>Kindly RSVP</h2>
+      <p>Let us know if you can join us</p>
+      <input id="rsvp-name" type="text" placeholder="Your name" autocomplete="name">
+      <div class="cal-btns">
+        <a class="map-btn" id="rsvp-yes" target="_blank" rel="noopener">Joyfully accept</a>
+        <a class="map-btn outline" id="rsvp-no" target="_blank" rel="noopener">Regretfully decline</a>
+      </div>
+    </section>
+
     <div class="bottom-wash"></div>
   </main>
 
@@ -370,6 +407,24 @@
       "DESCRIPTION:" + EV.details, "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     document.getElementById("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+
+
+    // ── RSVP via WhatsApp (put the couple's number here, digits only with country code, e.g. "201001234567") ──
+    const RSVP_WHATSAPP = "";
+    if (RSVP_WHATSAPP) {
+      document.getElementById("rsvp").hidden = false;
+      const nameEl = document.getElementById("rsvp-name");
+      const link = (id, text) => {
+        const a = document.getElementById(id);
+        const update = () => {
+          const who = nameEl.value.trim() || "A guest";
+          a.href = "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(who + ": " + text);
+        };
+        nameEl.addEventListener("input", update); update();
+      };
+      link("rsvp-yes", "I will attend the katb ketab on 01.01.27 \u2764");
+      link("rsvp-no", "Sorry, I can't make it to the katb ketab.");
+    }
 
     // ── Envelope ──
     const env = document.getElementById("envelope");
