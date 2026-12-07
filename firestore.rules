@@ -6,15 +6,14 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.auth.token.email in ['ansayed2000@gmail.com'];
     }
-    match /invites/{id} {
-      // a guest can read only their own doc (needs the unguessable id) and answer once
-      allow get: if true;
-      allow update: if isAdmin()
-        || (resource.data.status == 'pending'
-            && request.resource.data.status in ['yes', 'no']
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'respondedAt']));
-      // only the admin (signed in with an allowed Google account) can list, create or delete
-      allow list, create, delete: if isAdmin();
+    // Guests can only add an answer; only the admin can read or delete.
+    match /rsvps/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'status', 'createdAt'])
+        && request.resource.data.status in ['yes', 'no']
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
     }
   }
 }

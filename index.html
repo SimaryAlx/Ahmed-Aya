@@ -171,6 +171,7 @@
     .rsvp { text-align: center; padding: 48px 20px 0; }
     .rsvp h2 { font-family: "Pinyon Script", cursive; font-weight: 400; font-size: clamp(42px, 12vw, 54px); color: var(--wine); line-height: 1; }
     .rsvp p { margin-top: 10px; font-family: "Cormorant Garamond", serif; font-size: 20px; color: var(--wine); }
+    .rsvp button.map-btn { border: 0; font-family: "Josefin Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase; margin: 6px 4px; }
     .rsvp input {
       display: block; width: 100%; max-width: 300px; margin: 18px auto 0; padding: 12px 16px;
       border: 1.5px solid var(--rose); border-radius: 999px; background: transparent;
@@ -365,10 +366,11 @@
       <p>Please note that kids are not allowed</p>
     </section>
 
-    <!-- RSVP: personal link only (?g=ID). Managed from admin.html -->
+    <!-- RSVP: anyone with the link can answer; results are visible to the groom in admin.html -->
     <section class="rsvp reveal" id="rsvp" hidden>
       <h2>Kindly RSVP</h2>
       <p id="rsvp-greet">Let us know if you can join us</p>
+      <input id="rsvp-name" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
       <div class="cal-btns" id="rsvp-btns">
         <button class="map-btn" id="rsvp-yes" type="button">Joyfully accept</button>
         <button class="map-btn outline" id="rsvp-no" type="button">Regretfully decline</button>
