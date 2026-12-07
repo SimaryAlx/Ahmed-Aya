@@ -4,34 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>الردود — Ahmed & Aya</title>
+<title>Ahmed & Aya — RSVP</title>
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
-  :root { --wine:#1f3b5c; --rose:#5f86b0; --soft:#dce9f6; --cream:#fbf6ec; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background:var(--cream); color:var(--wine); }
-  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
-  h1 { font-size: 22px; margin: 6px 0 14px; }
-  .card { background:#fff; border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 12px rgba(31,59,92,.08); }
-  button { font: inherit; cursor:pointer; border:0; border-radius:999px; padding:10px 18px; background:var(--wine); color:#fff; }
+  :root { --wine:#1f3b5c; --rose:#5f86b0; --blush:#a9c4e2; --card:#dce9f6; --cream:#fbf6ec; }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { background: var(--cream) url("assets/watercolor.webp") center / cover fixed; color: var(--wine);
+         font-family: "Josefin Sans", Tahoma, "Segoe UI", sans-serif; min-height:100vh; }
+  main { position:relative; max-width: 520px; margin: 0 auto; padding: 0 18px 70px; }
+  .petals { position:fixed; width:150px; pointer-events:none; opacity:.9; z-index:0; }
+  .petals.tl { top:0; left:0; } .petals.tr { top:0; right:0; transform:scaleX(-1); }
+  header { position:relative; z-index:1; text-align:center; padding: 54px 0 6px; }
+  header .sub { font-family:"Cormorant Garamond", serif; font-style:italic; font-size:20px; color:var(--rose); letter-spacing:.06em; }
+  header .names { font-family:"Pinyon Script", cursive; font-size: clamp(54px, 17vw, 74px); line-height:1.05; color:var(--wine); }
+  header img.fl { width:130px; margin: 6px auto 0; }
+  h1 { font-family:"Pinyon Script", cursive; font-weight:400; font-size:40px; text-align:center; margin: 8px 0 14px; }
+  .card { position:relative; z-index:1; background: rgba(251,246,236,.78); border:1.5px solid var(--wine); outline:1px solid var(--rose);
+          outline-offset:5px; border-radius:6px; padding:20px 16px; margin: 22px 6px; text-align:center; }
+  button { font: 12px "Josefin Sans", Tahoma, sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; border:0;
+           border-radius:999px; padding:12px 22px; background:var(--wine); color:#fff; box-shadow:0 4px 14px rgba(31,59,92,.25); }
   button.ghost { background:transparent; color:var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); }
-  button.small { padding:6px 12px; font-size:13px; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .stats { display:grid; grid-template-columns: repeat(3,1fr); gap:8px; text-align:center; }
-  .stats div { background:var(--soft); border-radius:12px; padding:10px 4px; cursor:pointer; }
-  .stats b { display:block; font-size:28px; }
-  .stats div.on { outline:2px solid var(--wine); }
-  .guest { display:flex; gap:8px; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid #e6edf5; }
+  button.small { padding:7px 14px; font-size:11px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:center; }
+  .stats { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
+  .stats div { background:var(--card); border-radius:18px; padding:14px 4px 10px; cursor:pointer; font-size:13px; color:var(--wine);
+               border:1.5px solid transparent; }
+  .stats b { display:block; font-family:"Cormorant Garamond", serif; font-weight:500; font-size:44px; line-height:1; margin-bottom:4px; }
+  .stats div.on { border-color:var(--wine); }
+  .guest { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid var(--blush); }
   .guest:first-child { border-top:0; }
-  .name { font-weight:600; }
-  .badge { font-size:12px; padding:3px 10px; border-radius:999px; margin-inline-start:8px; }
-  .yes { background:#d9f2e1; color:#1d6b3a; } .no { background:#fbdcdc; color:#9a2323; }
-  .err { color:#b00020; font-size:14px; min-height:18px; margin-top:8px; }
-  .muted { font-size:13px; opacity:.75; }
+  .name { font-weight:600; font-size:16px; }
+  .badge { font-size:11px; padding:3px 11px; border-radius:999px; margin-inline-start:8px; letter-spacing:.06em; }
+  .yes { background:var(--card); color:var(--wine); } .no { background:transparent; color:var(--rose); box-shadow: inset 0 0 0 1px var(--rose); }
+  .err { color:#9a2323; font-size:14px; min-height:18px; margin-top:10px; }
+  .muted { font-size:14px; color:var(--rose); }
+  .divider { width:90px; margin:0 auto; position:relative; z-index:1; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
+<img class="petals tl" src="assets/petals.webp" alt=""><img class="petals tr" src="assets/petals.webp" alt="">
 <main>
+  <header>
+    <div class="sub">katb ketab · 01.01.27</div>
+    <div class="names">Ahmed &amp; Aya</div>
+    <img class="fl" src="assets/flourish.webp" alt="" style="margin-inline:auto">
+  </header>
   <section id="login" class="card" hidden>
     <h1>دخول العريس</h1>
     <div class="row" style="margin-top:8px"><button id="loginBtn">الدخول بحساب Google</button></div>
@@ -39,13 +57,14 @@
   </section>
 
   <section id="app" hidden>
-    <div class="row" style="justify-content:space-between"><h1>ردود المدعوين</h1><button class="ghost small" id="logout">خروج</button></div>
+    <h1>ردود المدعوين</h1>
     <div class="card"><div class="stats" id="stats">
       <div data-f="yes"><b id="nYes">0</b>جايين</div>
       <div data-f="no"><b id="nNo">0</b>مش جايين</div>
       <div data-f="all"><b id="nAll">0</b>الكل</div>
     </div></div>
-    <div class="card"><div id="list"></div><div id="empty" class="muted" hidden>لسه مفيش ردود.</div></div>
+    <div class="card"><div id="list" style="text-align:start"></div><div id="empty" class="muted" hidden>لسه مفيش ردود.</div></div>
+    <div class="row" style="position:relative;z-index:1"><button class="ghost small" id="logout">خروج</button></div>
   </section>
 </main>
 
@@ -77,6 +96,8 @@ function render() {
     const nm = document.createElement("span"); nm.className = "name"; nm.textContent = i.name || "(بدون اسم)";
     const b = document.createElement("span"); b.className = "badge " + i.status; b.textContent = LABEL[i.status];
     left.append(nm, b);
+    if (i.message) { const m = document.createElement("div"); m.className = "muted"; m.style.marginTop = "6px"; m.textContent = i.message; left.append(m); }
+    if (i.signature && i.signature.startsWith("data:image/png;base64,")) { const g = document.createElement("img"); g.src = i.signature; g.style.cssText = "height:44px;margin-top:6px;display:block"; left.append(g); }
     const del = document.createElement("button"); del.className = "ghost small"; del.textContent = "حذف";
     del.onclick = async () => { if (confirm("تحذف الرد ده؟")) await F.deleteDoc(F.doc(db, "rsvps", i.id)); };
     row.append(left, del); list.append(row);
