@@ -4,7 +4,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['simary111@gmail.com', 'ansayed2000@gmail.com'];
+        && request.auth.token.email in ['ansayed2000@gmail.com'];
     }
     match /invites/{id} {
       // a guest can read only their own doc (needs the unguessable id) and answer once
