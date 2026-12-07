@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — Ahmed & Aya</title>
+<style>
+  :root { --wine:#1f3b5c; --rose:#5f86b0; --soft:#dce9f6; --cream:#fbf6ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background:var(--cream); color:var(--wine); }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 6px 0 14px; }
+  .card { background:#fff; border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 12px rgba(31,59,92,.08); }
+  input, textarea, button { font: inherit; }
+  input, textarea { width:100%; padding:10px 12px; border:1.5px solid var(--rose); border-radius:10px; background:#fff; color:var(--wine); }
+  textarea { min-height: 110px; resize: vertical; }
+  label { display:block; font-size:14px; margin: 10px 0 4px; }
+  button { cursor:pointer; border:0; border-radius:999px; padding:10px 18px; background:var(--wine); color:#fff; }
+  button.ghost { background:transparent; color:var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); }
+  button.small { padding:6px 12px; font-size:13px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .stats { display:grid; grid-template-columns: repeat(4,1fr); gap:8px; text-align:center; }
+  .stats div { background:var(--soft); border-radius:12px; padding:10px 4px; cursor:pointer; }
+  .stats b { display:block; font-size:24px; }
+  .stats div.on { outline:2px solid var(--wine); }
+  .guest { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 0; border-top:1px solid #e6edf5; }
+  .guest:first-child { border-top:0; }
+  .name { font-weight:600; }
+  .badge { font-size:12px; padding:3px 10px; border-radius:999px; }
+  .yes { background:#d9f2e1; color:#1d6b3a; } .no { background:#fbdcdc; color:#9a2323; } .pending { background:#eee; color:#555; }
+  .err { color:#b00020; font-size:14px; min-height:18px; margin-top:8px; }
+  .muted { font-size:13px; opacity:.75; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="login" class="card" hidden>
+    <h1>دخول العريس</h1>
+    <label>الإيميل</label><input id="email" type="email" autocomplete="username" dir="ltr">
+    <label>كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr">
+    <div class="row" style="margin-top:14px"><button id="loginBtn">دخول</button></div>
+    <div id="loginErr" class="err"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="row" style="justify-content:space-between"><h1>لوحة الدعوات</h1><button class="ghost small" id="logout">خروج</button></div>
+
+    <div class="card">
+      <div class="stats" id="stats">
+        <div data-f="all"><b id="nAll">0</b>الكل</div>
+        <div data-f="yes"><b id="nYes">0</b>قبلوا</div>
+        <div data-f="no"><b id="nNo">0</b>اعتذروا</div>
+        <div data-f="pending"><b id="nPending">0</b>لسه ماردّوش</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1 style="font-size:18px">توليد لينكات جديدة</h1>
+      <label>اكتب أسماء المدعوين، كل اسم في سطر (اختياري)</label>
+      <textarea id="names" placeholder="محمد أحمد&#10;سارة علي&#10;..."></textarea>
+      <label>أو اكتب عدد اللينكات من غير أسماء</label>
+      <input id="count" type="number" min="1" max="500" inputmode="numeric" placeholder="مثلاً 20">
+      <div class="row" style="margin-top:14px"><button id="gen">توليد</button></div>
+      <div id="genErr" class="err"></div>
+    </div>
+
+    <div class="card"><div id="list"></div><div id="empty" class="muted" hidden>مفيش دعوات في القسم ده.</div></div>
+  </section>
+</main>
+
+<script type="module">
+import { firebaseConfig } from "./firebase-config.js";
+const $ = (id) => document.getElementById(id);
+if (!firebaseConfig.apiKey) {
+  $("login").hidden = false;
+  $("login").innerHTML = '<h1>اللوحة لسه مش متوصلة</h1><p>لازم يتحط إعداد Firebase في <code>firebase-config.js</code> الأول.</p>';
+} else {
+  const V = "10.12.2";
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)
+  ]);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app), db = F.getFirestore(app);
+  const col = F.collection(db, "invites");
+  let items = [], filter = "all", unsub = null;
+
+  const LABEL = { yes: "قبل", no: "اعتذر", pending: "لسه" };
+  const linkFor = (id) => new URL("./?g=" + id, location.href).href;
+  const rid = () => { const a = new Uint8Array(10); crypto.getRandomValues(a); return Array.from(a, v => "abcdefghijklmnopqrstuvwxyz0123456789"[v % 36]).join(""); };
+
+  function render() {
+    const c = { all: items.length, yes: 0, no: 0, pending: 0 };
+    items.forEach(i => c[i.status || "pending"]++);
+    $("nAll").textContent = c.all; $("nYes").textContent = c.yes; $("nNo").textContent = c.no; $("nPending").textContent = c.pending;
+    document.querySelectorAll("#stats div").forEach(d => d.classList.toggle("on", d.dataset.f === filter));
+    const list = $("list"); list.textContent = "";
+    const shown = items.filter(i => filter === "all" || (i.status || "pending") === filter);
+    $("empty").hidden = shown.length > 0;
+    shown.forEach(i => {
+      const st = i.status || "pending";
+      const row = document.createElement("div"); row.className = "guest";
+      const left = document.createElement("div");
+      const nm = document.createElement("div"); nm.className = "name"; nm.textContent = i.name || "(بدون اسم) " + i.id.slice(0, 4);
+      const b = document.createElement("span"); b.className = "badge " + st; b.textContent = LABEL[st];
+      left.append(nm, b);
+      const act = document.createElement("div"); act.className = "row";
+      const mk = (t, fn, cls = "small ghost") => { const x = document.createElement("button"); x.className = cls; x.textContent = t; x.onclick = fn; return x; };
+      act.append(
+        mk("نسخ اللينك", async (e) => { await navigator.clipboard.writeText(linkFor(i.id)); e.target.textContent = "اتنسخ ✓"; setTimeout(() => e.target.textContent = "نسخ اللينك", 1500); }),
+        mk("واتساب", () => window.open("https://wa.me/?text=" + encodeURIComponent((i.name ? i.name + "، " : "") + "دعوة كتب كتاب أحمد وآية 💙\n" + linkFor(i.id)), "_blank")),
+        mk("حذف", async () => { if (confirm("تحذف الدعوة دي؟")) await F.deleteDoc(F.doc(db, "invites", i.id)); })
+      );
+      row.append(left, act); list.append(row);
+    });
+  }
+
+  document.querySelectorAll("#stats div").forEach(d => d.onclick = () => { filter = d.dataset.f; render(); });
+
+  $("gen").onclick = async () => {
+    $("genErr").textContent = "";
+    const names = $("names").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const n = names.length || parseInt($("count").value, 10);
+    if (!n || n < 1 || n > 500) { $("genErr").textContent = "اكتب أسماء أو عدد (من 1 لـ 500)."; return; }
+    $("gen").disabled = true;
+    try {
+      const batch = F.writeBatch(db);
+      for (let k = 0; k < n; k++) {
+        batch.set(F.doc(db, "invites", rid()), { name: names[k] || "", status: "pending", createdAt: F.serverTimestamp() });
+      }
+      await batch.commit();
+      $("names").value = ""; $("count").value = "";
+    } catch (e) { $("genErr").textContent = "حصل خطأ: " + e.code; }
+    $("gen").disabled = false;
+  };
+
+  $("loginBtn").onclick = async () => {
+    $("loginErr").textContent = "";
+    try { await A.signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); }
+    catch (e) { $("loginErr").textContent = "الإيميل أو كلمة السر غلط."; }
+  };
+  $("logout").onclick = () => A.signOut(auth);
+
+  A.onAuthStateChanged(auth, (u) => {
+    $("login").hidden = !!u; $("app").hidden = !u;
+    if (unsub) { unsub(); unsub = null; }
+    if (u) unsub = F.onSnapshot(F.query(col, F.orderBy("createdAt", "desc")), (snap) => {
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -365,15 +365,15 @@
       <p>Please note that kids are not allowed</p>
     </section>
 
-    <!-- RSVP: shown only when RSVP_WHATSAPP is set in the script below -->
+    <!-- RSVP: personal link only (?g=ID). Managed from admin.html -->
     <section class="rsvp reveal" id="rsvp" hidden>
       <h2>Kindly RSVP</h2>
-      <p>Let us know if you can join us</p>
-      <input id="rsvp-name" type="text" placeholder="Your name" autocomplete="name">
-      <div class="cal-btns">
-        <a class="map-btn" id="rsvp-yes" target="_blank" rel="noopener">Joyfully accept</a>
-        <a class="map-btn outline" id="rsvp-no" target="_blank" rel="noopener">Regretfully decline</a>
+      <p id="rsvp-greet">Let us know if you can join us</p>
+      <div class="cal-btns" id="rsvp-btns">
+        <button class="map-btn" id="rsvp-yes" type="button">Joyfully accept</button>
+        <button class="map-btn outline" id="rsvp-no" type="button">Regretfully decline</button>
       </div>
+      <p id="rsvp-done" hidden></p>
     </section>
 
     <div class="bottom-wash"></div>
@@ -408,23 +408,6 @@
     ].join("\r\n");
     document.getElementById("ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
 
-
-    // ── RSVP via WhatsApp (put the couple's number here, digits only with country code, e.g. "201001234567") ──
-    const RSVP_WHATSAPP = "201099113113";
-    if (RSVP_WHATSAPP) {
-      document.getElementById("rsvp").hidden = false;
-      const nameEl = document.getElementById("rsvp-name");
-      const link = (id, text) => {
-        const a = document.getElementById(id);
-        const update = () => {
-          const who = nameEl.value.trim() || "A guest";
-          a.href = "https://wa.me/" + RSVP_WHATSAPP + "?text=" + encodeURIComponent(who + ": " + text);
-        };
-        nameEl.addEventListener("input", update); update();
-      };
-      link("rsvp-yes", "I will attend the katb ketab on 01.01.27 \u2764");
-      link("rsvp-no", "Sorry, I can't make it to the katb ketab.");
-    }
 
     // ── Envelope ──
     const env = document.getElementById("envelope");
@@ -478,5 +461,6 @@
     }
     tick();
   </script>
+  <script type="module" src="rsvp.js"></script>
 </body>
 </html>
