@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ahmed & Aya</title>
-  <meta name="description" content="Ahmed & Aya's wedding — 1-1-2027, 6:00 PM to 7:30 PM, Al Aly Al Azeem Mosque, Heliopolis">
-  <meta property="og:title" content="Ahmed & Aya — Wedding">
-  <meta property="og:description" content="1-1-2027 · 6:00 PM – 7:30 PM · Al Aly Al Azeem Mosque, Heliopolis">
+  <meta name="description" content="Ahmed & Aya's katb ketab — 01.01.27, 6:00 PM to 7:30 PM, Al Aly Al Azeem Mosque, Heliopolis">
+  <meta property="og:title" content="Ahmed & Aya — Katb Ketab">
+  <meta property="og:description" content="01.01.27 · 6:00 PM – 7:30 PM · Al Aly Al Azeem Mosque, Heliopolis">
   <meta property="og:image" content="assets/couple.png">
   <link href="assets/fonts/fonts.css" rel="stylesheet">
   <style>
@@ -129,6 +129,30 @@
     }
     .flourish { width: 46px; margin: 46px auto 0; }
 
+
+    /* Invitation frame (katb ketab) */
+    .invite-frame {
+      position: relative; margin: 46px 18px 0; padding: 34px 20px 30px;
+      border: 1.5px solid var(--wine);
+      outline: 1px solid var(--rose); outline-offset: 6px;
+      border-radius: 6px; background: rgba(255, 255, 255, .55);
+    }
+    .invite-frame .corner { position: absolute; width: 22px; height: 22px; border: 2px solid var(--wine); }
+    .invite-frame .corner.tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+    .invite-frame .corner.tr { top: -3px; right: -3px; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+    .invite-frame .corner.bl { bottom: -3px; left: -3px; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+    .invite-frame .corner.br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+    .invite .invite-frame p.invite-text {
+      margin-top: 0; font-family: "Cormorant Garamond", serif; font-weight: 500;
+      font-size: clamp(20px, 5.6vw, 24px); line-height: 1.45; color: var(--wine);
+    }
+    .invite .invite-frame p.invite-text.small { font-size: clamp(16px, 4.5vw, 19px); margin-top: 18px; }
+    .invite .invite-frame p.invite-text.sign { margin-top: 22px; font-style: italic; }
+    .invite-frame .date {
+      display: block; margin-top: 14px; font-family: "Cormorant Garamond", serif; font-weight: 500;
+      font-size: clamp(30px, 9vw, 40px); letter-spacing: .12em; color: var(--wine);
+    }
+
     /* Countdown */
     .countdown {
       position: relative;
@@ -249,22 +273,24 @@
       <img class="petals br" src="assets/petals.png" alt="">
 
       <h1 class="names reveal">Ahmed <img class="heart" src="assets/heart.png" alt="♥"> Aya</h1>
-      <div class="when reveal">1-1-2027<br>6:00 PM – 7:30 PM</div>
+      <div class="when reveal">01.01.27<br>6:00 PM – 7:30 PM</div>
       <img class="couple reveal" src="assets/couple.png" alt="Bride and groom">
     </section>
 
     <!-- Invitation -->
     <section class="invite">
       <div class="names big reveal">Ahmed <svg class="hearts" viewBox="0 -1.9 126.5 127.9" aria-hidden="true"><path d="M123.762,31.096c-0.925-12.244-4.87-21.055-11.727-26.189c-9.036-6.766-19.717-4.593-20.08-4.511 C91.258,0.483,75.35,2.803,76.648,31.871C55.27,11.93,43.094,22.195,42.631,22.605c-0.265,0.198-6.217,4.732-8.690,12.683 c-2.408-1.197-4.245-1.347-4.448-1.357c-0.457-0.062-11.272-1.441-19.774,5.979C3.27,45.537,0,54.614,0,66.89 c0,35.858,23.541,58.625,23.779,58.85c0.187,0.177,0.433,0.275,0.688,0.275c0.018,0,0.036,0,0.054-0.001 c0.324-0.018,32.681-2.056,56.288-29.228c2.218-2.553,4.078-5.082,5.604-7.583c9.222,2.203,15.984,2.336,17.410,2.336 c0.149,0,0.24-0.001,0.27-0.002c0.275-0.005,0.537-0.124,0.723-0.329C105.033,90.969,126.462,66.855,123.762,31.096z M79.3,95.474 c-21.561,24.815-50.570,28.167-54.452,28.509C22.097,121.193,2,99.669,2,66.89c0-11.661,3.033-20.226,9.016-25.458 c5.628-4.922,12.553-5.623,16.046-5.623c1.351,0,2.188,0.104,2.237,0.111c0.157,0.009,15.682,1.257,15.682,30.970 c0,0.417,0.259,0.791,0.65,0.937c0.387,0.146,0.831,0.034,1.104-0.281c19.48-22.42,31.759-13.565,32.338-13.131 c0.087,0.056,8.696,5.702,10.147,15.862C90.343,78.129,87.005,86.606,79.3,95.474z M103.618,89.536 c-1.665-0.019-7.910-0.229-16.160-2.141c3.279-6.006,4.544-11.840,3.739-17.427c-1.595-11.073-10.660-16.991-10.974-17.188 c-0.554-0.427-13.457-9.930-33.282,11.537c-0.530-17.357-6.421-24.805-11.217-27.998c2.196-7.586,8.046-12.068,8.162-12.159 c0.483-0.419,12.094-10.003,33.210,10.917c0.297,0.293,0.746,0.373,1.123,0.197c0.379-0.175,0.609-0.567,0.578-0.983 C76.571,4.806,91.566,2.465,92.285,2.367c0.103-0.022,10.274-2.071,18.571,4.156c6.361,4.775,10.032,13.094,10.911,24.724 C124.232,63.882,106.126,86.567,103.618,89.536z"/></svg> Aya</div>
-      <p class="reveal">
-        we invite you to celebrate<br>
-        the most special day<br>
-        in our lives<br>
-        our wedding on ,<br>
-        <span class="date">1-1-2027</span>
-        starts at 6:00PM<br>
-        ends at 7:30PM
-      </p>
+      <div class="invite-frame reveal">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <p class="invite-text">
+          We are so happy to invite you to our katb ketab celebration.
+        </p>
+        <span class="date">01.01.27</span>
+        <p class="invite-text small">
+          As we begin this beautiful new chapter together, it means the world to us to share this special day with the people we love most. Your presence will make our celebration even more meaningful, and we cannot wait to create unforgettable memories together.
+        </p>
+        <p class="invite-text sign">With love,<br>The Future Mr. &amp; Mrs.</p>
+      </div>
       <img class="flourish reveal" src="assets/flourish.png" alt="">
     </section>
 
@@ -302,7 +328,7 @@
       <p>Friday, 1 January 2027<br>6:00 PM – 7:30 PM</p>
       <div class="cal-btns">
         <a class="map-btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
-        <a class="map-btn outline" id="ics" download="Ahmed-Aya-Wedding.ics">Apple / Outlook</a>
+        <a class="map-btn outline" id="ics" download="Ahmed-Aya-Katb-Ketab.ics">Apple / Outlook</a>
       </div>
     </section>
 
@@ -321,12 +347,12 @@
   <button class="music" id="musicBtn" aria-label="Toggle music">♫</button>
 
   <script>
-    // Wedding: 1 Jan 2027, 6:00–7:30 PM Cairo time (UTC+2 in winter)
+    // Katb ketab: 1 Jan 2027, 6:00–7:30 PM Cairo time (UTC+2 in winter)
     const WEDDING = new Date("2027-01-01T18:00:00+02:00").getTime();
 
     // ── Add to calendar ──
     const EV = {
-      title: "Ahmed & Aya Wedding",
+      title: "Ahmed & Aya Katb Ketab",
       start: "20270101T160000Z", end: "20270101T173000Z",
       location: "Al Aly Al Azeem Mosque, 38QX+8C5, Almazah, Heliopolis, Cairo Governorate 4461152",
       details: "Please note that kids are not allowed."
@@ -337,7 +363,7 @@
       + "&location=" + encodeURIComponent(EV.location)
       + "&details=" + encodeURIComponent(EV.details);
     const ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ahmed & Aya//Wedding//EN", "BEGIN:VEVENT",
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ahmed & Aya//Katb Ketab//EN", "BEGIN:VEVENT",
       "UID:ahmed-aya-20270101@wedding", "DTSTAMP:20261019T000000Z",
       "DTSTART:" + EV.start, "DTEND:" + EV.end,
       "SUMMARY:" + EV.title, "LOCATION:" + EV.location.replace(/,/g, "\\,"),
