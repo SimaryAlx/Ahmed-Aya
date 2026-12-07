@@ -38,9 +38,8 @@
 <main>
   <section id="login" class="card" hidden>
     <h1>دخول العريس</h1>
-    <label>الإيميل</label><input id="email" type="email" autocomplete="username" dir="ltr">
-    <label>كلمة السر</label><input id="pass" type="password" autocomplete="current-password" dir="ltr">
-    <div class="row" style="margin-top:14px"><button id="loginBtn">دخول</button></div>
+    <p class="muted">ادخل بحساب Google المسموح له.</p>
+    <div class="row" style="margin-top:14px"><button id="loginBtn">الدخول بحساب Google</button></div>
     <div id="loginErr" class="err"></div>
   </section>
 
@@ -139,8 +138,8 @@ if (!firebaseConfig.apiKey) {
 
   $("loginBtn").onclick = async () => {
     $("loginErr").textContent = "";
-    try { await A.signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value); }
-    catch (e) { $("loginErr").textContent = "الإيميل أو كلمة السر غلط."; }
+    try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
+    catch (e) { $("loginErr").textContent = "ماتمش الدخول: " + (e.code || e.message); }
   };
   $("logout").onclick = () => A.signOut(auth);
 
@@ -149,6 +148,10 @@ if (!firebaseConfig.apiKey) {
     if (unsub) { unsub(); unsub = null; }
     if (u) unsub = F.onSnapshot(F.query(col, F.orderBy("createdAt", "desc")), (snap) => {
       items = snap.docs.map(d => ({ id: d.id, ...d.data() })); render();
+    }, (err) => {
+      $("app").hidden = true; $("login").hidden = false;
+      $("loginErr").textContent = "الحساب ده مش مسموح له يدخل اللوحة.";
+      A.signOut(auth);
     });
   });
 }
