@@ -4,7 +4,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['ansayed2000@gmail.com'];
+        && request.auth.token.email in ['ansayed2000@gmail.com', 'ayanoureldin2407@gmail.com'];
     }
     // Guests can only add an answer; only the admin can read or delete.
     match /rsvps/{id} {
