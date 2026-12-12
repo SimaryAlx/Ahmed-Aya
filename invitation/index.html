@@ -112,6 +112,19 @@
     .hosts {
       margin-top: 22px;
       font-size: clamp(20px, 5.6vw, 24px); font-weight: 700; line-height: 1.7;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 8px;
+    }
+    .host { display: flex; flex-direction: column; align-items: center; }
+    .host .rank { color: var(--ink-soft); }
+    .hosts > .and { padding: 0; align-self: end; }
+    /* Very narrow phones: the names would break, so stack them as on the card (same font size). */
+    @media (max-width: 340px) {
+      .hosts { grid-template-columns: 1fr; }
+      .hosts > .and { display: none; }
+      .host { flex-direction: row; justify-content: center; white-space: nowrap; }
+      .host .rank { margin-inline-end: .25em; color: inherit; }
+      .host + .and + .host::before { content: "و"; color: var(--gold); }
+      .lead::before, .lead::after { width: 26px; }
     }
     .and { color: var(--gold); font-weight: 700; padding: 0 .25em; }
     .and.tight { padding: 0; }
@@ -202,7 +215,9 @@
       <div class="lead reveal">يتشرف كلّ من</div>
 
       <h1 class="hosts reveal">
-        <span class="nw">اللواء ناجي سيد جندية</span><br><span class="nw"><span class="and tight">و</span>المستشار عاطف نور الدين</span>
+        <span class="host"><span class="rank">اللواء</span> <span>ناجي سيد جندية</span></span>
+        <span class="and">و</span>
+        <span class="host"><span class="rank">المستشار</span> <span>عاطف نور الدين</span></span>
       </h1>
 
       <p class="invite-line reveal">بدعـوة سيـادتكم لحضـور<br>عقـد قـران نجليهـمـا</p>
